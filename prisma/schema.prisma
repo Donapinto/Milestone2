@@ -1,0 +1,60 @@
+generator client { provider = "prisma-client-js" }
+
+datasource db { provider = "sqlite" url = env("DATABASE_URL") }
+
+model User {
+  id String @id @default(cuid())
+  name String
+  phone String @unique
+  role String
+  village String
+  taluka String
+  equipment Equipment[]
+  requests Request[]
+}
+
+model Equipment {
+  id String @id @default(cuid())
+  providerId String
+  provider User @relation(fields: [providerId], references: [id])
+  type String
+  capacity String
+  rateUnit String
+  rateAmount Float
+  villages String
+  availability Availability[]
+  bookings Booking[]
+}
+
+model Availability {
+  id String @id @default(cuid())
+  equipmentId String
+  equipment Equipment @relation(fields: [equipmentId], references: [id])
+  date String
+  isAvailable Boolean
+}
+
+model Request {
+  id String @id @default(cuid())
+  farmerId String
+  farmer User @relation(fields: [farmerId], references: [id])
+  serviceType String
+  crop String
+  areaAcres Float
+  village String
+  startDate String
+  endDate String
+  status String @default("requested")
+  bookings Booking[]
+}
+
+model Booking {
+  id String @id @default(cuid())
+  requestId String
+  request Request @relation(fields: [requestId], references: [id])
+  equipmentId String
+  equipment Equipment @relation(fields: [equipmentId], references: [id])
+  status String @default("requested")
+  agreedRate Float
+  createdAt DateTime @default(now())
+}

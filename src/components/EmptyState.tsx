@@ -1,0 +1,1 @@
+export default function EmptyState({title='Nothing here yet',detail}:{title?:string;detail?:string}){return <div className="card text-center"><div className="text-3xl">🌱</div><h2 className="mt-2 font-bold">{title}</h2>{detail&&<p className="mt-1 text-sm text-slate-500">{detail}</p>}</div>}
