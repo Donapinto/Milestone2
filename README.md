@@ -1,6 +1,6 @@
 # AgriLink
 
-AgriLink is a deployable student pilot for aggregating farmer demand for tractors, harvesters, sprayers and drone spraying services across Junnar and Ambegaon talukas in rural Pune district, Maharashtra.
+AgriLink is a JavaScript Next.js student pilot for aggregating farmer demand for tractors, harvesters, sprayers and drone spraying services across Junnar and Ambegaon talukas in rural Pune district, Maharashtra.
 
 ## Problem summary
 
@@ -39,11 +39,11 @@ Push the repository to GitHub, import it in Vercel, and add environment variable
 
 ## Screenshots
 
-> Screenshot placeholder: add a home-page screenshot here.
+> [Home page](<Screenshot 2026-12-10 064611.png>)
 
-> Screenshot placeholder: add the demand board screenshot here.
+> ![Demand board](<Screenshot 2026-12-10 065023.png>)
 
-> Screenshot placeholder: add the assistant screenshot here.
+> ![Assistance page](<Screenshot 2026-12-10 064825.png>)
 
 ## Sample-data notice
 
